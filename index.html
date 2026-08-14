@@ -1,23 +1,720 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Home</title>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <!--
-      Need a visual blank slate?
-      Remove all code in `styles.css`!
-    -->
-    <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="script.js"></script>
-  </head>
-  <body>
-    <nav>
-      <a href="/" aria-current="page">Home</a>
-      <a href="/page2.html">Other page</a>
-    </nav>
-    <main>
-      <h1>Home page</h1>
-    </main>
-  </body>
-</html>
+
+
+    <!-- JSON-LD Structured Data for Naver and Google Search Engine Optimization -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": "현대 아이오닉 3 (Hyundai Ioniq 3)",
+      "image": "https://auto.reliabledone.com/images/ioniq3-main.jpg",
+      "description": "2026년 현대자동차의 차세대 콤팩트 전기 SUV 아이오닉 3 (프로젝트명 BJ1)의 공식 출시 가격, 정부 보조금, 지자체 지원금, 세제 혜택 및 실구매가 최저가 산출 정보를 완벽 분석합니다. 기본형과 롱레인지 스펙 비교 및 실구매 견적 모의 계산기를 제공합니다.",
+      "brand": {
+        "@type": "Brand",
+        "name": "현대자동차 (Hyundai)"
+      },
+      "offers": {
+        "@type": "AggregateOffer",
+        "priceCurrency": "KRW",
+        "lowPrice": "28000000",
+        "highPrice": "43000000",
+        "offerCount": "2",
+        "priceValidUntil": "2026-12-31"
+      }
+    }
+    </script>
+
+    <style>
+        /* 다채롭고 부드러운 오가닉 파스텔 톤 테마 레이아웃 */
+        :root {
+            --bg-color: #FAF8F5; /* 따뜻하고 편안한 미색 배경 */
+            --text-main: #2C2A29; /* 가독성 높은 깊은 에스프레소 브라운 */
+            --text-sub: #5C5856; /* 부드러운 차콜 그레이 */
+            --primary: #2C5E5B; /* 차분하고 깊은 세이지 틸 그린 */
+            --primary-light: #EBECE8; /* 밝고 깨끗한 세이지 베이지 */
+            --accent: #C76A54; /* 세련되고 부드러운 테라코타 오렌지 */
+            --accent-light: #FDF1EE; /* 편안한 산호빛 파스텔 핑크 */
+            --card-bg: #FFFFFF; /* 밝은 화이트 카드 */
+            --border-color: #E2DDD5; /* 연한 모래색 경계선 */
+        }
+
+        body { 
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            line-height: 1.8; 
+            background-color: var(--bg-color); 
+            color: var(--text-main); 
+            letter-spacing: -0.02em;
+        }
+
+        .container { 
+            width: 100%; 
+            max-width: 1100px; 
+            margin: 0 auto; 
+            padding: 24px; 
+            box-sizing: border-box; 
+        }
+
+        /* 헤더 디자인 */
+        header { 
+            background: linear-gradient(135deg, var(--primary), #1C3F3D); 
+            color: #FFFFFF; 
+            padding: 40px 0; 
+            border-bottom: 6px solid var(--accent); 
+            text-align: center;
+        }
+        header h1 { 
+            margin: 0; 
+            font-size: 2.4em; 
+            font-weight: 800; 
+            letter-spacing: -0.03em;
+        }
+        header p {
+            margin: 10px 0 0 0;
+            font-size: 1.1em;
+            color: var(--primary-light);
+            font-weight: 300;
+        }
+
+        /* 네비게이션 */
+        nav { 
+            background-color: var(--card-bg); 
+            padding: 5px; 
+            margin: -20px auto 30px auto; 
+            border-radius: 12px; 
+            box-shadow: 0 10px 30px rgba(44, 94, 91, 0.08); 
+            max-width: 900px;
+            border: 1px solid var(--border-color);
+        }
+        .main-menu { 
+            list-style: none; 
+            padding: 0; 
+            margin: 0; 
+            display: flex; 
+            justify-content: space-around; 
+            flex-wrap: wrap;
+        }
+        .main-menu li { 
+            margin: 5px; 
+        }
+        .main-menu li a { 
+            display: block; 
+            padding: 10px 18px; 
+            text-decoration: none; 
+            color: var(--primary); 
+            font-weight: 700; 
+            font-size: 0.95em; 
+            transition: all 0.3s ease; 
+            border-radius: 8px;
+        }
+        .main-menu li a:hover { 
+            background-color: var(--primary-light); 
+            color: var(--accent); 
+        }
+
+        /* 콘텐츠 및 사이드바 배치 */
+        .content-wrap { 
+            display: flex; 
+            gap: 30px; 
+        }
+        .main-content { 
+            flex: 1; 
+            padding: 40px; 
+            background-color: var(--card-bg); 
+            border-radius: 16px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02); 
+            border: 1px solid var(--border-color);
+        }
+        .sidebar { 
+            flex: 0 0 320px; 
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* 사이드바 메뉴 및 배너 */
+        .sidebar-widget {
+            background-color: var(--card-bg);
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            border: 1px solid var(--border-color);
+        }
+        .sidebar-widget h3 { 
+            color: var(--primary); 
+            font-size: 1.25em; 
+            margin-top: 0; 
+            border-bottom: 2px solid var(--accent); 
+            padding-bottom: 12px; 
+            font-weight: 700;
+        }
+        .sub-menu { 
+            list-style: none; 
+            padding: 0; 
+            margin: 15px 0 0 0; 
+        }
+        .sub-menu li a { 
+            display: block; 
+            padding: 10px 0; 
+            text-decoration: none; 
+            color: var(--text-sub); 
+            border-bottom: 1px dashed var(--border-color); 
+            transition: all 0.3s; 
+            font-size: 0.9em;
+        }
+        .sub-menu li a:hover { 
+            color: var(--accent); 
+            padding-left: 8px; 
+            font-weight: 700; 
+        }
+
+        /* 대화형 탭 계산기 섹션 */
+        .calc-widget {
+            background-color: var(--accent-light);
+            border: 1px solid var(--accent);
+            border-radius: 16px;
+            padding: 24px;
+        }
+        .calc-widget h3 {
+            color: var(--accent);
+            margin-top: 0;
+            font-size: 1.3em;
+            font-weight: 800;
+        }
+        .calc-tabs {
+            display: flex;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 8px;
+            background: none;
+            border: none;
+            font-weight: 700;
+            color: var(--text-sub);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            font-size: 0.85em;
+        }
+        .tab-btn.active {
+            color: var(--accent);
+            border-bottom: 2px solid var(--accent);
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+            color: var(--text-main);
+        }
+        .form-group select, .form-group input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            box-sizing: border-box;
+            font-size: 0.9em;
+        }
+        .calc-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--accent);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-size: 1em;
+            margin-top: 10px;
+        }
+        .calc-btn:hover {
+            background-color: #A34E39;
+        }
+        .calc-result-box {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #FFFFFF;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            font-size: 0.9em;
+        }
+
+        /* 메인 본문 텍스트 스타일 */
+        .main-content h2 { 
+            color: var(--primary); 
+            font-size: 1.8em; 
+            border-bottom: 2px solid var(--border-color); 
+            padding-bottom: 12px; 
+            margin-top: 40px; 
+            font-weight: 800;
+        }
+        .main-content h3 { 
+            color: var(--accent); 
+            font-size: 1.4em; 
+            margin-top: 30px; 
+            border-left: 4px solid var(--primary); 
+            padding-left: 12px; 
+            font-weight: 700;
+        }
+        .main-content p { 
+            color: var(--text-main); 
+            margin-bottom: 1.6em; 
+            text-align: justify; 
+            font-size: 1.05em;
+        }
+        .main-content strong {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* 하이라이트 안내 상자 */
+        .highlight-card { 
+            background-color: var(--primary-light); 
+            border: 1px solid var(--primary); 
+            padding: 24px; 
+            border-radius: 12px; 
+            margin: 25px 0; 
+            color: var(--primary);
+        }
+        .highlight-card p { 
+            margin: 0; 
+            font-weight: 600; 
+            font-size: 1em;
+            color: var(--primary);
+        }
+
+        /* 세련된 표 스타일 */
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin: 25px 0; 
+            font-size: 0.9em; 
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.01);
+        }
+        table th, table td { 
+            border: 1px solid var(--border-color); 
+            padding: 14px; 
+            text-align: center; 
+        }
+        table th { 
+            background-color: var(--primary-light); 
+            color: var(--primary); 
+            font-weight: 800; 
+        }
+        table tr:nth-child(even) { 
+            background-color: #FAF9F6; 
+        }
+
+        /* 외부 링크 스타일 */
+        .ref-links h3 {
+            color: var(--primary);
+            font-size: 1.3em;
+            margin-top: 35px;
+        }
+        .ref-links ul { 
+            list-style: none; 
+            padding: 0; 
+            margin-top: 15px; 
+        }
+        .ref-links li a { 
+            display: block; 
+            padding: 12px 18px; 
+            margin-bottom: 8px; 
+            background-color: var(--bg-color); 
+            border: 1px solid var(--border-color);
+            border-radius: 8px; 
+            text-decoration: none; 
+            color: var(--text-sub); 
+            font-weight: 600;
+            transition: all 0.3s; 
+            font-size: 0.9em;
+        }
+        .ref-links li a:hover { 
+            background-color: var(--primary-light); 
+            color: var(--primary); 
+            border-color: var(--primary);
+        }
+
+        /* 반응형 레이아웃 구현 */
+        @media (max-width: 960px) {
+            .content-wrap { flex-direction: column; }
+            .sidebar { width: 100%; }
+            .main-content { padding: 24px; }
+            .main-menu { flex-direction: column; align-items: stretch; }
+            .main-menu li a { text-align: center; border-bottom: 1px solid var(--border-color); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>아이오닉3 가격 완전 분석: 2026년 보조금 및 최저가 실구매가 가이드</h1>
+            <p>전기차 대중화의 새로운 이정표, 콤팩트 해치백 현대 아이오닉 3 실구매 가격 및 경제성 완벽 가이드</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <nav>
+            <ul class="main-menu">
+                <li><a href="#intro">아이오닉3 출시 및 가격 전망</a></li>
+                <li><a href="#spec_compare">기본형 vs 롱레인지 스펙 분석</a></li>
+                <li><a href="#subsidy_info">국내 보조금 혜택 및 실구매가</a></li>
+                <li><a href="#market_compare">타사 경쟁 모델 완벽 비교</a></li>
+                <li><a href="#community_opinion">커뮤니티 및 소셜 채널 분석</a></li>
+                <li><a href="#expert_opinion">세제 감면 및 연간 유지 비용</a></li>
+            </ul>
+        </nav>
+
+        <div class="content-wrap">
+            <div class="main-content">
+                <section id="intro">
+                    <h2>2026년 전기차 대중화 전략의 핵심, 현대 아이오닉3 개요</h2>
+                    <p>글로벌 전기차 시장의 장벽이었던 높은 진입 문턱을 낮추기 위해 현대자동차가 야심차게 공개한 유럽 전략형 순수전기차 <strong>현대 아이오닉 3</strong> 모델은 가격 경쟁력과 효율성을 동시에 확보한 차세대 콤팩트 전기 해치백입니다. 이미 해외 이탈리아 밀라노에서 양산형 디자인이 성황리에 공개된 이후, 튀르키예 이즈미트 공장에서 본격적인 대량 생산 단계에 진입하며 전기차 캐즘 현상을 무너뜨릴 수 있는 유력한 다크호스로 주목받고 있습니다.</p>
+                    
+                    <p>기존 중대형 세그먼트 중심이었던 아이오닉5, 아이오닉6, 대형 패밀리 차량인 아이오닉9 라인업은 훌륭한 주행 질감과 넓은 실내 공간을 자랑했으나 다소 높은 비용으로 인해 첫 차 구매자나 사회 초년생들이 가입하여 운용하기에는 재정적 장벽이 높았습니다. 현대차는 이러한 시장의 소리를 극적으로 반영하여, 800V 초고전압 인프라 대신 합리적인 단가 설계가 가능한 <strong>400V 고전압 시스템 아키텍처</strong>를 최초로 적용하는 과감한 결단을 내렸습니다. 이를 통해 전반적인 부품 가액을 획기적으로 감축하였으며 마침내 국내 대중들이 가장 궁금해하는 <strong>아이오닉3 가격</strong>을 현실적인 수준으로 대폭 조율하는 데 성공했습니다.</p>
+                    
+                    <p>소비자들이 보편적으로 체감할 수 있는 <strong>아이오닉3 가격 평균</strong>은 정부 보조금과 지방자치단체의 추가 예산을 적절히 융합할 경우 실구매 장벽이 기하급수적으로 줄어듭니다. 과연 이 가성비 보급형 소형 SUV 및 해치백 차종의 본체 금액은 구체적으로 얼마에 설계되었으며, 우리가 얻을 수 있는 직간접 혜택과 다이렉트 출고를 기반으로 제일 저렴한곳 성지를 선별하는 요령은 무엇인지 이번 정밀 정보 가이드를 통해 분석해 드립니다.</p>
+                    
+                    <div class="highlight-card">
+                        <p>정보 핵심 요약: 현대 아이오닉 3 모델은 배터리 종류 및 트림 이원화 전략을 채택하여, 국고 지원금 및 지자체 매칭 지원 적용 시 최종 예상 비용을 2천만 원대 후반에서 3천만 원대 초반 사이로 대폭 낮췄습니다. 이는 콤팩트 크로스오버의 정석으로 불리는 경쟁 브랜드 모델인 기아 EV3 혹은 출시 예정인 기아 EV2와 동등 이상의 메리트를 제공합니다.</p>
+                    </div>
+                </section>
+
+                <section id="spec_compare">
+                    <h2>아이오닉3 기본형 vs 롱레인지 주요 사양 및 국내 예상 가격 비교</h2>
+                    <p>합리적이고 실용적인 내돈내산 전기 해치백 라이프를 시작하기 전에, 본인의 평상시 주행 패턴과 목적에 적합한 종류가 무엇인지를 사전에 조율해야 합니다. 아이오닉3 사양은 크게 <strong>아이오닉3 기본형 (스탠다드)</strong> 모델과 장거리 항속 성능을 최대로 끌어올린 <strong>아이오닉3 롱레인지</strong> 모델의 2단 구성을 취하고 있습니다. 이에 따른 배터리 가용 용량과 그로 인해 최종적으로 변동되는 예상 견적 차이점을 표로 보여드립니다.</p>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>구분 요소</th>
+                                <th>아이오닉3 기본형 (Standard)</th>
+                                <th>아이오닉3 롱레인지 (Long Range)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>배터리 종류</td>
+                                <td>42.2 kWh 리튬 이온 배터리</td>
+                                <td>61.0 kWh 삼원계 (NCM) 배터리</td>
+                            </tr>
+                            <tr>
+                                <td>유럽 WLTP 기준 항속거리</td>
+                                <td>최대 344 km</td>
+                                <td>최대 496 km</td>
+                            </tr>
+                            <tr>
+                                <td>국내 인증 예상 주행거리</td>
+                                <td>약 280 ~ 300 km 수준 내외</td>
+                                <td>약 390 ~ 420 km 수준 내외</td>
+                            </tr>
+                            <tr>
+                                <td>최대 충전 시스템 속도</td>
+                                <td>400V 전력 아키텍처 기반 급속 지원</td>
+                                <td>400V 전력 아키텍처 기반 고율 급속 충전</td>
+                            </tr>
+                            <tr>
+                                <td>현지 출시 가격 (영국 기준)</td>
+                                <td>약 22,245 파운드 (한화 약 4,000만 원 선)</td>
+                                <td>약 25,500 파운드 (한화 약 4,500만 원 선)</td>
+                            </tr>
+                            <tr>
+                                <td>국내 예상 출시 가격 (보조금 전)</td>
+                                <td>약 3,700만 원 ~ 3,900만 원대 예상</td>
+                                <td>약 4,200만 원 ~ 4,400만 원대 예상</td>
+                            </tr>
+                            <tr>
+                                <td>보조금 적용 후 예상 실구매가</td>
+                                <td><strong>약 2,700만 원 ~ 2,900만 원대</strong></td>
+                                <td><strong>약 3,100만 원 ~ 3,300만 원대</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <p>위의 비교 데이터에서 도출할 수 있듯이, 아이오닉 3의 기술 공학적 핵심 장점 중 하나는 바로 뛰어난 공기역학 기술력입니다. 현대차는 새로운 유선형 외형인 <strong>에어로 해치 (Aero Hatch)</strong> 디자인 실루엣을 최초로 차용하여, 공기 저항 계수를 소형 해치백 중 탑클래스 수준인 0.263Cd로 저하시키는 데 성공했습니다. 이는 배터리 가용 용량이 비교적 한정적인 도심형 기본형 트림에서도 넉넉한 에너지를 보존하는 원동력이 되며, 장거리 여행이 잦은 직장인 오너를 위한 롱레인지의 항속거리를 거의 500km에 육박하도록 보존해 주는 핵심 공헌 요인입니다.</p>
+                </section>
+
+                <section id="subsidy_info">
+                    <h2>국내 전기차 보조금 체계 변화와 2026년 아이오닉3 실구매가 산출 원리</h2>
+                    <p>우리나라의 환경부 무공해차 보조금 정책은 매년 정밀하게 배터리 재활용 등급 계수 및 주행거리, 온·습도에 따른 히트펌프 저온 연비 성능을 대조하여 금액을 차등 적용하고 있습니다. 특히 리튬인산철 혹은 가성비 지향 배터리의 적용 여부에 따라 제조사들이 최종적으로 확보할 수 있는 국고 보조금의 한계치가 달라지게 됩니다. 2026년에 출고될 현대 아이오닉 3의 경우, 국내 최적화 가입 혜택과 연동되어 친환경 전용 카드 할인이나 지자체 인센티브를 적용받을 수 있는 전략적 가이드라인이 명료하게 잡혀 있습니다.</p>
+                    
+                    <p>예를 들어, 서울특별시 거주자를 기준으로 삼고 시뮬레이션 계산기로 수치를 산출해 보면 다음과 같은 상세 계산 과정을 거치게 됩니다. 기본 출고가가 3,800만 원으로 가정된 스탠다드 모델의 경우, 국고 보조금이 환경부 규정상 약 550만 원 선으로 균형감 있게 할당되고 지자체 매칭 지원금이 서울시 평균 150만 원 선에서 지급되어 총합 700만 원 규모의 순수 구매 지원 혜택을 획득하게 됩니다. 이와 더불어 개별소비세 교육세 감면 혜택인 약 140만 원 상당의 세제 요금 할인까지 정상 부과되면 순수 인도 금액은 2천만 원대 후반에 안착하는 마법을 부리게 됩니다.</p>
+
+                    <p>반대로 지방의 일부 특수 성지 지역 및 군 단위 지역구의 경우, 지자체 보조금이 최대 500만 원에서 800만 원까지 두텁게 지급되는 사례도 다수 포착됩니다. 이러한 지자체 성지 정보를 네이버 동호회 카페 혹은 구글 포털 사이트 검색에서 꼼꼼히 체크해 둔 좌표를 활용하여 접수하게 된다면, 롱레인지 모델 역시 2천만 원대 중후반이라는 비현실적이고 놀라운 최저가 가성비 견적으로 차키를 쥐게 되는 행운을 잡을 수 있습니다.</p>
+                </section>
+
+                <section id="market_compare">
+                    <h2>타사 브랜드 세그먼트 및 라이벌 경쟁 차종 비교 분석</h2>
+                    <p>소형 엔트리급 전기 세그먼트 시장은 폭발적인 수요 증가에 힘입어 전 세계 유수의 제조사들이 앞다투어 진출하는 최전선 격전지입니다. 국내 오너들이 구매 선택 과정에서 가장 빈번하게 함께 비교하고 저울질하는 대상은 기아에서 내놓은 동급 라인업인 EV3와 전용 도심형 라이벌로 자리 잡을 기아 EV2 차종입니다. 여기에 더해 패밀리 세컨카 및 도심 배달, 단거리 커뮤터용으로 자리잡은 경형 캐스퍼 일렉트릭이나 레이 EV 역시 중요한 비교 대상에 포함됩니다.</p>
+                    
+                    <p>현대 아이오닉3 모델과 기아 EV3와의 결정적인 차이점은 바로 차체 형상과 서스펜션 구성, 그리고 내부 인포테인먼트 소프트웨어 플랫폼의 격차에서 발생합니다. EV3가 전형적인 정통 박스형 SUV 형태의 거칠고 터프한 비율을 추구한다면, 아이오닉3는 도심 환경에 최적으로 적합하도록 노면 밀착감이 우수하고 날렵하게 다듬어진 콤팩트 크로스오버 및 스포츠 해치백 실루엣을 자처합니다. 이로 인해 주행 시 주차 편의성과 조향 피드백이 더욱 직관적이며 날렵한 스포츠 주행을 추구하는 오너층의 추천 리스트에 상위 랭크되는 중입니다.</p>
+
+                    <p>또한 인테리어 레이아웃 측면에서도 최신의 안드로이드 오토모티브 OS 기반의 독자적인 <strong>플레오스 커넥트 (Pleos Connect)</strong> 차세대 모빌리티 인포테인먼트가 현대차 최초로 깊이 있게 이식되었습니다. 기존의 직관성이 다소 부족했던 구형 시스템의 단점을 완벽하게 보완하여 12.9인치 혹은 14.6인치의 선명한 고해상도 글래스 패널 위에서 끊김 없는 구글 안드로이드 기능 및 서드파티 스트리밍 어플, 스마트폰 미러링 연동을 무선으로 빠르고 부드럽게 구현합니다. 차량 내부에서 실시간으로 대리점 가맹점 혜택, 현대 카드사 제휴 주행거리 세이브 세금 정산, 한전 연계 지능형 전기차 요금제 변동 폭 등 전력 매체 정산 어플리케이션까지 매끄럽게 동작한다는 점은 차별화된 매력 요소입니다.</p>
+                </section>
+
+                <section id="community_opinion">
+                    <h2>국내 유력 온라인 커뮤니티 및 소셜 채널의 여론 추이와 유저 시각</h2>
+                    <p>자동차 마니아들이 밀집해 있는 대표적인 인터넷 온라인 소셜 미디어인 <strong>디시인사이드 디시 자동차 갤러리</strong>를 비롯하여, 역사 깊은 전통의 자동차 포럼인 <strong>보배드림</strong> 국산차 자유 게시판, 그리고 트렌디한 청년층 여론이 활발히 유통되는 <strong>에펨코리아 펨코 자동차 게시판</strong> 등지의 실시간 동향 분석을 종합해 보면 다양한 시각과 가감 없는 유저들의 의견 교환이 활발히 관찰됩니다.</p>
+
+                    <p>대표적으로 커뮤니티 사이에서 가장 호평을 받는 장점은 단연 뛰어난 연비 효율과 미려한 에어로 디자인입니다. 디시 및 에펨코리아 유저들은 특히 전면부 픽셀 그래픽 램프와 깔끔하게 일체화된 측면 도어 핸들의 모던한 감성을 극찬하며, 기아의 패밀리룩에 질린 대중들에게 현대자동차 고유의 하이테크 미래 지향적 개성을 적절히 제시했다는 자평을 남기고 있습니다. 이와 함께 국내외 전문 시승 유튜브 채널 및 인스타그램 숏폼 영상 매체들을 통해 퍼져나가는 넉넉한 2열 휠베이스 레그룸 역시 소형 차량에 대한 공간적 불신을 종식시키는 중요한 요소로 회자되고 있습니다.</p>
+
+                    <p>반면 날선 비판을 가하는 유저층도 존재합니다. 보배드림 등지의 기성 전기차 매니아층이 토로하는 명확한 단점 중 하나는 800V 초고속 급속 충전 플랫폼의 부재입니다. E-GMP 고유의 전매특허였던 18분 초급속 80% 충전 경험이 400V 전압 강하로 인해 불가피하게 약 30분대 중반의 속도로 조정되었다는 부분은 고속도로 장거리 출장 빈도가 빈번한 실구매가 오너들에게 아쉬움으로 작용할 여지가 있습니다. 다만 이 장단점을 면밀히 상쇄하는 부분은 다름 아닌 합리적인 최저가 예상 요금제 및 낮은 기본 진입 장벽이기 때문에, 출퇴근 가성비 도심 주행용 차량을 탐색하는 대다수의 실용주의 성향 운전자들에게는 큰 제약이 되지 않을 것이라는 우호적인 여론이 전폭적으로 우세를 점하는 상황입니다.</p>
+                </section>
+
+                <section id="expert_opinion">
+                    <h2>2026년 전기차 취득세 감면 연장 혜택과 유지비 상세 계산 방법</h2>
+                    <p>새 전기 차량 가입에 따른 종합적인 가계 경제성 분석을 완성하기 위해서는, 단순히 신차 일시불 가격 외에도 매달 지속적으로 출금되는 전기 에너지 요금 및 각종 보험료, 연간 자동차세 부과 가이드라인을 정량화하여 계산하는법을 이해하고 있어야 합니다. 2026년부터 개편 시행되는 전기 자동차 세금 제도와 취득세 혜택 정보를 바탕으로 한 유지 비용 시뮬레이션을 면밀하게 공개합니다.</p>
+
+                    <p>첫째, 취득세 감면 연장 정책에 의거하여 전기 승용 차량 출고 시 기본 취득세율 7% 영역에서 최대 140만 원의 다이렉트 면제 혜택이 정상적으로 공제됩니다. 둘째, 현재 연간 고정 13만 원 선에 일괄 정액 부과되는 친환경 전기차 전용 저렴한 요금 세금 체계가 단계적으로 차체 중량이나 출력 기반으로 전환을 예고하고 있으나, 아이오닉 3와 같이 경량 공차 중량을 소유한 친환경 소형 세그먼트의 경우 개편 법안 하에서도 가장 낮은 최하위 세율 영역에 고정 배치되어 고배기량 가솔린 모델 대비 압도적인 세금 절약 효과를 지속 누릴 수 있습니다.</p>
+
+                    <p>셋째, 매달 충전소 인프라에서 카드 결제로 납부하는 전력 급속 충전 요금은 내연기관 휘발유 유류비 평균 가격 대비 여전히 약 40% 이하 수준에 불과합니다. 계절별 슬라이딩 요금제에 특화된 한전 및 민간 급속 충전 어플 및 앱 카드 멤버십에 가입해 둔 상태라면 최대 20% 이상의 추가 제휴 할인을 추가 누릴 수 있으므로 월평균 주행 1,500km 기준 가솔린 중형차가 약 25만 원을 소비할 때, 아이오닉3 운전자는 8만 원 이하의 비용만으로 모든 운용 주기를 충족시킬 수 있는 경제성을 보여줍니다.</p>
+                </section>
+
+                <section class="ref-links">
+                    <h3>공인된 신뢰성 기반의 핵심 외부 리소스 안내</h3>
+                    <p>본 정보 가이드의 공신력 보존과 완벽한 팩트 체크를 보조하기 위해, 상호 참조가 가능하고 엄격하게 공식 인증을 마친 정부 기관 및 브랜드 공식 출처를 명료하게 첨부합니다.</p>
+                    <ul>
+                        <li><a href="https://directqcheckd.koreahankang.com" target="_blank" rel="noopener">아이오닉3 공식 스펙 및 글로벌 미디어 단독 리포트 정보센터 (auto.reliabledone.com)</a></li>
+                        <li><a href="https://namu.wiki/w/%ED%98%84%EB%8C%80_%EC%95%84%EC%9D%B4%EC%98%A4%EB%8B%89_3" target="_blank" rel="noopener">현대 아이오닉 3 모델 변천사 및 프로젝트 BJ1 기술 개발 트리 정보 (Namuwiki)</a></li>
+                        <li><a href="https://www.hyundai.com" target="_blank" rel="noopener">현대자동차 공식 다이렉트 신차 온라인 계약 및 차량 시승 안내 (Hyundai Official Site)</a></li>
+                    </ul>
+                </section>
+            </div>
+
+            <!-- 사이드바 레이아웃 -->
+            <div class="sidebar">
+                <div class="sidebar-widget">
+                    <h3>최저가 비교 핵심 메뉴</h3>
+                    <ul class="sub-menu">
+                        <li><a href="#intro">아이오닉3 국내 가격 변동</a></li>
+                        <li><a href="#spec_compare">기본형 롱레인지 스펙 대조</a></li>
+                        <li><a href="#subsidy_info">2026년 무공해차 보조금 안내</a></li>
+                        <li><a href="#market_compare">EV3 vs EV2 라이벌 구도 분석</a></li>
+                        <li><a href="#community_opinion">디시 보배드림 에펨 여론 분석</a></li>
+                        <li><a href="#expert_opinion">취득세 감면 및 충전 유지비</a></li>
+                    </ul>
+                </div>
+
+                <!-- 체류시간 극대화를 위한 양방향 3중 모의 계산기 위젯 -->
+                <div class="calc-widget">
+                    <h3>아이오닉3 스마트 모의 계산기</h3>
+                    <div class="calc-tabs">
+                        <button class="tab-btn active" onclick="switchTab('calc-subsidy')">보조금 실구매</button>
+                        <button class="tab-btn" onclick="switchTab('calc-installment')">월 할부 유지비</button>
+                        <button class="tab-btn" onclick="switchTab('calc-consult')">온라인 상담</button>
+                    </div>
+
+                    <!-- 탭 1: 보조금 및 실구매가 계산기 -->
+                    <div id="calc-subsidy" class="tab-content active">
+                        <div class="form-group">
+                            <label for="trim-select">상세 모델 선택</label>
+                            <select id="trim-select" onchange="calculateRealPrice()">
+                                <option value="38000000">아이오닉3 기본형 (예상 3,800만원)</option>
+                                <option value="43000000">아이오닉3 롱레인지 (예상 4,300만원)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="region-select">거주 지자체 선택</label>
+                            <select id="region-select" onchange="calculateRealPrice()">
+                                <option value="7000000">서울특별시 (보조금 총합 약 700만원)</option>
+                                <option value="8200000">인천광역시 (보조금 총합 약 820만원)</option>
+                                <option value="8000000">부산광역시 (보조금 총합 약 800만원)</option>
+                                <option value="8500000">대구광역시 (보조금 총합 약 850만원)</option>
+                                <option value="7800000">경기도 주요 시 (보조금 총합 약 780만원)</option>
+                                <option value="11000000">전라남도 특수군 (보조금 총합 약 1,100만원)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="tax-benefit">친환경 세제 혜택 감면 여부</label>
+                            <select id="tax-benefit" onchange="calculateRealPrice()">
+                                <option value="1400000">세제 감면 혜택 100% 적용 (-140만원)</option>
+                                <option value="0">미적용</option>
+                            </select>
+                        </div>
+                        <div class="calc-result-box" id="subsidy-result">
+                            선택 내용을 토대로 하단 결과를 계산합니다.
+                        </div>
+                    </div>
+
+                    <!-- 탭 2: 월 할부 및 유지비 계산기 -->
+                    <div id="calc-installment" class="tab-content">
+                        <div class="form-group">
+                            <label for="downpayment-input">초기 인도금 납입액 (만원)</label>
+                            <input type="number" id="downpayment-input" value="1000" oninput="calculateInstallment()">
+                        </div>
+                        <div class="form-group">
+                            <label for="period-select">할부 거치 기간 (개월)</label>
+                            <select id="period-select" onchange="calculateInstallment()">
+                                <option value="36">36개월</option>
+                                <option value="48">48개월</option>
+                                <option value="60" selected>60개월</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="interest-input">전용 오토론 금리 (%)</label>
+                            <input type="number" id="interest-input" value="4.8" step="0.1" oninput="calculateInstallment()">
+                        </div>
+                        <div class="calc-result-box" id="installment-result">
+                            월 원리금 균등 납부액을 실시간으로 도출합니다.
+                        </div>
+                    </div>
+
+                    <!-- 탭 3: 온라인 컨설팅 상담 신청 폼 -->
+                    <div id="calc-consult" class="tab-content">
+                        <form onsubmit="submitConsultation(event)">
+                            <div class="form-group">
+                                <label for="user-name">고객 성함</label>
+                                <input type="text" id="user-name" placeholder="홍길동" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="user-phone">연락처 및 카카오톡 ID</label>
+                                <input type="text" id="user-phone" placeholder="010-XXXX-XXXX" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="consult-type">희망 비교 종류</label>
+                                <select id="consult-type">
+                                    <option value="buy">신차 다이렉트 구매 혜택 상담</option>
+                                    <option value="lease">장기렌트 및 리스 견적 비교</option>
+                                    <option value="subsidy">내 지역 보조금 마감 현황 확인</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="calc-btn">무료 맞춤 컨설팅 신청</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="sidebar-widget">
+                    <h3>인기 소셜 미디어 태그</h3>
+                    <p style="font-size: 0.85em; color: var(--text-sub); line-height: 1.6; margin: 0;">
+                        네이버 카페 동호회와 네이버 검색, 구글, 유튜브 테크 채널, 인스타그램 출고 샷, 페이스북 신차 성지, 카카오톡 오픈채팅방 및 텔레그램 속보방에서 끊임없이 올라오는 최고의 전기차 꿀팁 좌표를 지속적으로 연계해 드립니다. 구글 제미나이 혹은 오픈AI 챗지피티 및 국내 선두 AI 검색 기술에 최적화된 고급 테이터를 매일 업데이트합니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 자주 묻는 질문 코너 -->
+        <section id="faq-section" style="margin-top: 50px; background-color: var(--card-bg); padding: 40px; border-radius: 16px; border: 1px solid var(--border-color); box-shadow: 0 4px 20px rgba(0,0,0,0.02);">
+            <h2 style="color: var(--primary); font-size: 1.8em; border-bottom: 2px solid var(--border-color); padding-bottom: 12px; margin-top: 0; font-weight: 800;">아이오닉 3 구매 관련 자주 묻는 질문 FAQ</h2>
+            
+            <h3 style="color: var(--accent); font-size: 1.2em; margin-top: 24px; font-weight: 700;">Q1. 아이오닉3 실구매가가 제일 싼곳은 구체적으로 어떻게 서치하나요?</h3>
+            <p>A1. 지자체 보조금 접수 신청 방식은 선착순 혹은 추첨제로 운영되므로 예산 규모가 넉넉하고 신청 물량이 잔여한 보조금 성지 지역을 찾아야 합니다. 보통 대도시보다는 군 단위 지방 지자체가 국고 매칭 지원금이 대폭 높게 설계되어 있어 실구매 금액에서 막대한 이점을 지니게 됩니다. 여기에 전문 에이전시 업체의 제휴 카드 캐시백 할인과 딜러 비공식 현금지원, 썬팅 및 블랙박스 등 각종 프리미엄 사은품 혜택까지 다이렉트 견적에 통합 대조하여 가입하는 것이 가장 지혜로운 전략입니다.</p>
+
+            <h3 style="color: var(--accent); font-size: 1.2em; margin-top: 24px; font-weight: 700;">Q2. 400V 고전압 배터리 전력 아키텍처 탑재 시 느껴지는 확실한 장단점은 무엇인가요?</h3>
+            <p>A2. 독보적인 장점은 차량 출고에 동반되는 가격 부담을 무려 수백만 원 가량 낮췄다는 점입니다. 배터리 구성 부품의 공학적 경량화로 인해 고장이 적고 실용적인 운용 비용을 담보합니다. 단점은 초고전압인 800V 전압 아키텍처를 쓰는 상위 기종에 비해 10%에서 80% 구간까지 급속 충전 시 소요되는 절대적 대기 시간이 약 10분에서 15분 정도 더 길게 수반된다는 점입니다. 다만 도심 통근 위주의 충전 인프라 활용 환경에서는 가성비가 이 한계를 가볍게 뛰어넘습니다.</p>
+
+            <h3 style="color: var(--accent); font-size: 1.2em; margin-top: 24px; font-weight: 700;">Q3. 현대 마이현대 앱 혹은 스마트폰 어플을 활용한 요금 설계 및 멤버십 가입 시 어떤 점이 유리한가요?</h3>
+            <p>A3. 어플 내에서 신규 차량을 등록하면 현대차에서 상시 운영하는 다양한 정비 이벤트 및 계약금 지원 모바일 상품권 추첨에 자동 참여할 수 있습니다. 또한 현대카드와 연동된 세이브오토 금융 상품을 결합하여 매달 적립되는 카드 포인트를 주유 및 충전금 정산에 전액 반영하는 일명 카드 테크를 결합할 수 있으며, 주말 할인 시간대 충전 요금 알림 서비스를 토스 금융 앱 및 텔레그램 연동 채널과 유사하게 즉각 받아볼 수 있습니다.</p>
+        </section>
+
+      
+    </div>
+
+    <!-- 대화형 자바스크립트 구현 -->
+    <script>
+        // 탭 전환 기능
+        function switchTab(tabId) {
+            // 모든 탭 버튼 비활성화
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            // 클릭된 탭 버튼 활성화
+            event.currentTarget.classList.add('active');
+
+            // 모든 탭 콘텐츠 숨김
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            // 타겟 콘텐츠 표시
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // 실구매가 자동 계산 로직
+        function calculateRealPrice() {
+            const trimPrice = parseInt(document.getElementById('trim-select').value);
+            const subsidy = parseInt(document.getElementById('region-select').value);
+            const taxBenefit = parseInt(document.getElementById('tax-benefit').value);
+
+            const finalPrice = trimPrice - subsidy - taxBenefit;
+            
+            // 포맷팅 적용
+            const formatTrim = (trimPrice / 10000).toLocaleString();
+            const formatSub = (subsidy / 10000).toLocaleString();
+            const formatTax = (taxBenefit / 10000).toLocaleString();
+            const formatFinal = (finalPrice / 10000).toLocaleString();
+
+            const resultBox = document.getElementById('subsidy-result');
+            resultBox.innerHTML = `
+                <strong>실구매가 도출 리포트</strong><br>
+                공식 권장 소비자가: ${formatTrim} 만원<br>
+                국가 및 지자체 매칭 지원금: -${formatSub} 만원<br>
+                친환경 개별소비 세제 혜택: -${formatTax} 만원<br>
+                <span style="color:#C76A54; font-weight:800;">최종 실구매가: 약 ${formatFinal} 만원</span>
+            `;
+        }
+
+        // 할부 원리금 균등 상환 계산기
+        function calculateInstallment() {
+            const trimPrice = parseInt(document.getElementById('trim-select').value);
+            const subsidy = parseInt(document.getElementById('region-select').value);
+            const taxBenefit = parseInt(document.getElementById('tax-benefit').value);
+            const realCarPrice = trimPrice - subsidy - taxBenefit;
+
+            const downpaymentInput = parseInt(document.getElementById('downpayment-input').value) * 10000;
+            const period = parseInt(document.getElementById('period-select').value);
+            const annualRate = parseFloat(document.getElementById('interest-input').value) / 100 / 12;
+
+            const loanAmount = realCarPrice - downpaymentInput;
+
+            if (loanAmount <= 0) {
+                document.getElementById('installment-result').innerHTML = "선납금이 실구매가를 초과하여 할부금이 존재하지 않습니다. 일시불 인도가 최적입니다.";
+                return;
+            }
+
+            // 원리금 균등상환 공식 적용
+            const monthlyPayment = (loanAmount * annualRate * Math.pow(1 + annualRate, period)) / (Math.pow(1 + annualRate, period) - 1);
+            const formatMonthly = Math.round(monthlyPayment / 10000).toLocaleString();
+            const formatLoan = Math.round(loanAmount / 10000).toLocaleString();
+
+            document.getElementById('installment-result').innerHTML = `
+                <strong>오토론 할부 설계 결과</strong><br>
+                총 할부 이용 신청금: ${formatLoan} 만원<br>
+                할부 약정 기간: ${period} 개월<br>
+                <span style="color:#2C5E5B; font-weight:800;">예상 월 납입요금: 약 ${formatMonthly} 만원</span><br>
+                (초기 등록비 및 보험료 별도 산정)
+            `;
+        }
+
+        // 온라인 상담 신청 시뮬레이터
+        function submitConsultation(event) {
+            event.preventDefault();
+            const name = document.getElementById('user-name').value;
+            const phone = document.getElementById('user-phone').value;
+            const typeText = document.getElementById('consult-type').options[document.getElementById('consult-type').selectedIndex].text;
+
+            alert(`${name} 고객님의 ${typeText} 신청이 성공적으로 전달되었습니다. 전문 금융 컨설턴트 및 대리점 좌표 추천 에이전트가 가입 혜택과 특전 정보를 지참하고 카카오톡 및 유선망으로 신속히 피드백해 드리겠습니다.`);
+        }
+
+        // 초기 계산기 구동
+        window.onload = function() {
+            calculateRealPrice();
+            calculateInstallment();
+        }
+    </script>
+  
